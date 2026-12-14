@@ -54,7 +54,7 @@ With your GitHub CLI already signed in:
 bash publish.sh
 ```
 
-This creates public repository `cuzzaintit321/linux-network-doctor`, adds the repository description, and pushes the code. It stops if a local Git checkout or the remote repository already exists. Inspect any partially completed publication before retrying. No software license has been selected on your behalf.
+This creates public repository `cuzzaintit321/linux-network-doctor`, adds the repository description, and pushes the code. It stops if a local Git checkout or the remote repository already exists. Inspect any partially completed publication before retrying. This repository includes a proprietary [LICENSE](LICENSE). Public availability does not grant permission to redistribute or commercially reuse its original material; review the license and contact the author for separate commercial terms.
 
 ## Skills demonstrated
 
