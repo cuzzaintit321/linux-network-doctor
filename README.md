@@ -13,7 +13,7 @@ bash netcheck.sh --target example.com --https
 
 Requires Linux, Bash 4.2+, and coreutils `timeout`. Individual checks need `ip`, `getent`, and (for HTTPS) `curl`. On Fedora the `ip` package is `iproute`; on Ubuntu it is `iproute2`. Missing commands produce SKIP rather than an invented success. No Python, Node, root privileges, or configuration changes are needed to run the tool.
 
-Default behavior checks the system resolver against `example.com`, so it can send a name lookup through your configured resolver. `--target` selects one hostname or IPv4 address. `--https` additionally performs a single HTTPS GET to that host's root path; it verifies TLS, does not follow redirects, and ignores `.curlrc` and proxy settings. Use a host you are permitted to contact. It is not a port scanner or network sweep.
+Default behavior checks the system resolver against `example.com`, so it can send a name lookup through your configured resolver. `--target` selects one hostname or canonical dotted-decimal IPv4 address. For four-part numeric targets, octets must be 0–255 with no leading zeros, so malformed IP literals cannot be mistaken for DNS names. `--https` additionally performs a single HTTPS GET to that host's root path; it verifies TLS, does not follow redirects, and ignores `.curlrc` and proxy settings. Use a host you are permitted to contact. It is not a port scanner or network sweep.
 
 ## What the results mean
 
@@ -44,7 +44,7 @@ bash -n netcheck.sh tests/run.sh publish.sh
 bash tests/run.sh
 ```
 
-Twelve deterministic Bash scenarios test healthy results, missing links/routes, name lookup failures, HTTP errors, TLS failures, invalid arguments/hostnames, report creation, and overwrite refusal. Command fixtures replace `ip`, `getent`, `curl`, and `timeout`; tests make **no network requests**. The fixtures do not verify real timeout enforcement or command compatibility on every Linux distribution. ShellCheck is not installed in the preparation environment; syntax checks and behavioral tests are the completed validation. The included GitHub Actions workflow runs the same checks after publishing.
+Seventeen deterministic Bash scenarios test healthy results, missing links/routes, name lookup failures, HTTP errors, TLS failures, invalid arguments/hostnames, report creation, and overwrite refusal. Command fixtures replace `ip`, `getent`, `curl`, and `timeout`; tests make **no network requests**. The fixtures do not verify real timeout enforcement or command compatibility on every Linux distribution. ShellCheck is not installed in the preparation environment; syntax checks and behavioral tests are the completed validation. The included GitHub Actions workflow runs the same checks after publishing.
 
 ## Publish
 
