@@ -44,6 +44,20 @@ for label in "${labels[@]}"; do
         printf 'Invalid hostname label.\n' >&2; exit 2
     fi
 done
+# A four-part all-numeric target is intended as an IPv4 literal, not DNS.
+# Reject invalid octets and ambiguous leading zeros before using it in curl.
+if [[ "$target" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    for label in "${labels[@]}"; do
+        if (( ${#label} > 3 )) || [[ "$label" == 0[0-9]* ]]; then
+            printf 'Invalid IPv4 address: octets must use canonical decimal form.\n' >&2
+            exit 2
+        fi
+        if (( 10#$label > 255 )); then
+            printf 'Invalid IPv4 address: an octet exceeds 255.\n' >&2
+            exit 2
+        fi
+    done
+fi
 if ! command -v timeout >/dev/null 2>&1; then
     printf 'Missing coreutils timeout; checks cannot run with bounded waits.\n' >&2
     exit 2

@@ -52,6 +52,11 @@ MOCK_CURL_EXIT=60 run 1 'TLS verification' --https
 run 2 'Target must be' --target 'https://example.com/'
 run 2 'Missing value' --target
 run 2 'Invalid hostname' --target 'bad..example'
+run 0 '3 passed, 0 warnings' --target '192.0.2.1'
+run 2 'Invalid IPv4 address' --target '256.1.2.3'
+run 2 'Invalid IPv4 address' --target '999.999.999.999'
+run 2 'Invalid IPv4 address' --target '192.168.001.1'
+run 2 'Invalid IPv4 address' --target '0000.1.2.3'
 run 0 'Report saved' --report "$work/report.txt"
 [[ -s "$work/report.txt" ]]
 run 2 'Cannot create report' --report "$work/report.txt"
