@@ -65,7 +65,7 @@ fi
 
 result() {
     local state="$1" name="$2" detail="$3"
-    printf '[%-4s] %-20s %s\n' "$state" "$name" "$detail"
+    printf '[%-4s] %-20s %s\n' "$state" "$name" "$detail" || exit 2
     case "$state" in
         PASS) passes=$((passes + 1)) ;;
         WARN) warns=$((warns + 1)) ;;
@@ -141,15 +141,15 @@ check_https() {
 }
 
 run_report() {
-    printf 'LINUX NETWORK DOCTOR\n'
-    printf 'Captured: %(%Y-%m-%dT%H:%M:%S%z)T\n' -1
-    printf 'Target: %s | HTTPS: %s\n\n' "$target" "$https"
+    printf 'LINUX NETWORK DOCTOR\n' || exit 2
+    printf 'Captured: %(%Y-%m-%dT%H:%M:%S%z)T\n' -1 || exit 2
+    printf 'Target: %s | HTTPS: %s\n\n' "$target" "$https" || exit 2
     check_interfaces
     check_route
     check_resolution
     if ((https)); then check_https; fi
-    printf '\nSummary: %d passed, %d warnings, %d skipped.\n' "$passes" "$warns" "$skips"
-    printf 'Read-only checks; no configuration was changed.\n'
+    printf '\nSummary: %d passed, %d warnings, %d skipped.\n' "$passes" "$warns" "$skips" || exit 2
+    printf 'Read-only checks; no configuration was changed.\n' || exit 2
     if ((warns)); then return 1; fi
     if ((skips)); then return 2; fi
     return 0
