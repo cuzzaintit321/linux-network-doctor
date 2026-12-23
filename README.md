@@ -1,8 +1,20 @@
 # Linux Network Doctor
 
+[![Automated checks](https://github.com/cuzzaintit321/linux-network-doctor/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/linux-network-doctor/actions/workflows/checks.yml)
+
 ![linux-network-doctor project banner](docs/project-banner.webp)
 
 A **Bash** command-line tool for read-only Linux network troubleshooting. Checks interface state, the IPv4 default route, system name resolution, and optional HTTPS connectivity.
+
+## Engineering overview
+
+A read-only diagnostic sequence that separates link/interface state, routing, name resolution and optional HTTPS evidence. Results use explicit skipped and failure states instead of equating a single successful check with end-to-end connectivity.
+
+**Source map**
+
+- [`netcheck.sh`](netcheck.sh) — Diagnostic CLI.
+- [`tests`](tests) — Shell and behavior tests.
+- [`docs`](docs) — Project documentation.
 
 ## Run
 
