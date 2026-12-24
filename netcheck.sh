@@ -365,7 +365,7 @@ json_escape() {
     for ((i = 0; i < len; ++i)); do
         ch="${s:i:1}"
         case "$ch" in
-            '\') out+='\\' ;;
+            "\\") out+="\\\\" ;;
             '"') out+='\"' ;;
             $'\b') out+='\b' ;;
             $'\f') out+='\f' ;;
