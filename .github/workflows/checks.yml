@@ -1,11 +1,41 @@
 name: checks
-on: [push, pull_request]
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
+
 jobs:
   bash-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: bash -n netcheck.sh tests/run.sh publish.sh
-      - run: bash tests/run.sh
+
+      - name: Install ShellCheck if missing
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends shellcheck
+          fi
+          shellcheck --version
+
+      - name: Run ShellCheck static analysis
+        run: shellcheck -x -P SCRIPTDIR netcheck.sh tests/run.sh publish.sh
+
+      - name: Verify Bash syntax
+        run: bash -n netcheck.sh tests/run.sh publish.sh
+
+      - name: Smoke check CLI help and version
+        run: |
+          ./netcheck.sh --help >/dev/null
+          ./netcheck.sh --version >/dev/null
+          ./publish.sh --help >/dev/null
+
+      - name: Run deterministic fixture and unit tests
+        run: bash tests/run.sh

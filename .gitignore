@@ -1,4 +1,5 @@
 reports/
 *.log
 *.report.txt
+*.report.json
 .env
